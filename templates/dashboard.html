@@ -1,0 +1,16 @@
+{% extends "bd.html" %}
+{% block content %}
+    <h2>Закрытая страница</h2>
+    <div class="profile-card">
+        <div class="avatar">{{ first_letter }}</div>
+        <div class="profile-info">
+            <p>Привет, <b>{{ username }}</b>!</p>
+            <p>Email: <b>{{ email }}</b></p>
+            <p class="small-text">Последний вход: {{ last_login }}</p>
+        </div>
+    </div>
+    <div class="actions">
+        <a href="{{ url_for('change_password') }}" class="btn-secondary">Сменить пароль</a>
+        <a href="{{ url_for('logout') }}" class="btn-logout">Выйти</a>
+    </div>
+{% endblock %}

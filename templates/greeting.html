@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Привет, {{ name }}!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="greeting">
+    <div class="card">
+        <h1>Привет, {{ name }}!</h1>
+        <a href="/">← Вернуться назад</a>
+    </div>
+</body>
+</html>

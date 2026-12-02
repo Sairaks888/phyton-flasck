@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+   <form action="{{ url_for('add') }}" method="post" class="add-form">
+        <input type="text" name="text" placeholder="Что нужно сделать?" required>
+        <button type="submit">Добавить</button>
+    </form>
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task-item {% if task.done %}done{% endif %}">
+                <span class="task-text">{{ task.text }}</span>
+                <div class="actions">
+                    <form action="{{ url_for('toggle', task_id=task.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-toggle">
+                            {% if task.done %}↩ Вернуть{% else %} Выполнено{% endif %}
+                        </button>
+                    </form>
+                    <form action="{{ url_for('delete', task_id=task.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-delete">X</button>
+                    </form>
+                </div>
+
+            </li>
+        {% else %}
+            <p class="empty">Список пуст. Добавьте первую задачу!</p>
+        {% endfor %}
+    </ul>
+{% endblock %}
