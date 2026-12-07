@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор паролей</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f4f7f6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .nav { text-align: center; margin-bottom: 20px; }
+        .nav a { margin: 0 10px; color: #3498db; text-decoration: none; font-weight: bold; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="number"], input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        .btn { display: block; width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 4px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+
+        
+
+        .result-box { background: #f8f9fa; border: 2px dashed #3498db; padding: 20px; border-radius: 8px; margin-top: 30px; text-align: center; }
+        .password-val { font-size: 24px; font-family: monospace; font-weight: bold; color: #2c3e50; letter-spacing: 2px; word-break: break-all; }
+        .strength { margin-top: 10px; font-weight: bold; padding: 5px 10px; border-radius: 20px; display: inline-block; }
+        
+        .btn-copy { background: #3498db; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; margin-top: 15px; font-size: 14px; }
+        .btn-copy:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/">Главная</a> | 
+            <a href="/history">История</a> | 
+            <a href="/admin">Админ-панель</a>
+        </div>
+
+        <h1>Генератор паролей</h1>
+
+        <form action="/generate" method="POST">
+            <div class="form-group">
+                <label>Длина пароля (от {{ settings.min_length }} до {{ settings.max_length }}):</label>
+                <input type="number" name="length" value="12" min="{{ settings.min_length }}" max="{{ settings.max_length }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Сложность:</label>
+                <select name="complexity">
+                    <option value="digits">Только цифры</option>
+                    <option value="letters">Только буквы</option>
+                    <option value="mixed" selected>Смешанный (буквы + цифры)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="use_special" value="1"> Использовать спецсимволы ({{ settings.special_chars }})
+                </label>
+            </div>
+            
+            <button type="submit" class="btn">Сгенерировать пароль</button>
+        </form>
+
+        {% if session.get('last_generated') %}
+            {% for item in session['last_generated'] %}
+            <div class="result-box">
+                <div>Ваш пароль:</div>
+                <div class="password-val" id="pwd-{{ loop.index }}">{{ item.val }}</div>
+                <div class="strength {{ item.strength }}">Надежность: {{ item.strength }}</div>
+                <button class="btn-copy" onclick="copyToClipboard('{{ item.val }}')"> Скопировать</button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Пароль скопирован в буфер обмена!');
+            }).catch(err => {
+                alert('Ошибка копирования: ' + err);
+            });
+        }
+    </script>
+</body>
+</html>

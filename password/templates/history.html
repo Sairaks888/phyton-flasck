@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История паролей</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f4f7f6; color: #333; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .nav { text-align: center; margin-bottom: 20px; }
+        .nav a { margin: 0 10px; color: #3498db; text-decoration: none; font-weight: bold; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #ecf0f1; }
+        
+        .btn-clear { background: #e74c3c; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; margin-top: 20px; }
+        .btn-clear:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/">Главная</a> | 
+            <a href="/history">История</a> | 
+            <a href="/admin">Админ-панель</a>
+        </div>
+
+        <h1>История паролей</h1>
+
+        {% if logs %}
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Пароль</th>
+                    <th>Надежность</th>
+                    <th>Дата и время</th>
+                </tr>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.id }}</td>
+                    <td><strong>{{ log.password_val }}</strong></td>
+                    <td class="strength {{ log.strength }}">{{ log.strength }}</td>
+                    <td>{{ log.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            
+            <form action="/clear_history" method="POST">
+                <button type="submit" class="btn-clear" onclick="return confirm('Вы уверены?')">Очистить историю</button>
+            </form>
+        {% else %}
+            <p style="text-align: center; color: #888;">История пуста.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
